@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "google-maps-lead-scraper"
+version = "1.0.0"
+description = "FastAPI Google Maps lead scraper with Playwright"
+authors = [
+    {name = "Lead Scraper Team"}
+]
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "playwright>=1.40.0",
+    "slowapi>=0.1.9",
+    "pydantic>=2.4.0",
+    "python-multipart>=0.0.6",
+    "pandas>=2.1.0",
+    "aiofiles>=23.2.0",
+]
+requires-python = ">=3.11"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[tool.scripts]
+dev = "uvicorn app.main:app --reload --host 0.0.0.0 --port 8000"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
